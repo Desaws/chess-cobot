@@ -1,0 +1,15 @@
+[Unit]
+Description=Chess Arm Pi5 Control UI
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/chess_cobot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/chess_cobot/.venv/bin/python scripts/run_ui.py --config config/profiles/pi5_live.yaml --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

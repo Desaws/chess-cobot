@@ -1,0 +1,16 @@
+{"ts_ms": 1798199789024, "step": {"action": "move_xy", "pose": {"x_mm": 330.0, "y_mm": 95.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 180.0, "tag": "move_piece_approach"}, "gripper_closed": false}
+{"ts_ms": 1798199789025, "step": {"action": "move_z", "pose": {"x_mm": 330.0, "y_mm": 95.0, "z_mm": 19.25, "yaw_deg": 0.0}, "speed_mm_s": 70.0, "tag": "move_piece_descend"}, "gripper_closed": false}
+{"ts_ms": 1798199789026, "step": {"action": "grip", "pose": null, "speed_mm_s": 120.0, "tag": "move_piece_grip"}, "gripper_closed": true}
+{"ts_ms": 1798199789027, "step": {"action": "move_z", "pose": {"x_mm": 330.0, "y_mm": 95.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 90.0, "tag": "move_piece_lift"}, "gripper_closed": true}
+{"ts_ms": 1798199789029, "step": {"action": "move_xy", "pose": {"x_mm": 330.0, "y_mm": 5.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 180.0, "tag": "move_piece_transit"}, "gripper_closed": true}
+{"ts_ms": 1798199789030, "step": {"action": "move_z", "pose": {"x_mm": 330.0, "y_mm": 5.0, "z_mm": 4.0, "yaw_deg": 0.0}, "speed_mm_s": 70.0, "tag": "move_piece_place"}, "gripper_closed": true}
+{"ts_ms": 1798199789031, "step": {"action": "release", "pose": null, "speed_mm_s": 120.0, "tag": "move_piece_release"}, "gripper_closed": false}
+{"ts_ms": 1798199789032, "step": {"action": "move_z", "pose": {"x_mm": 330.0, "y_mm": 5.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 110.0, "tag": "move_piece_retreat"}, "gripper_closed": false}
+{"ts_ms": 1798199789037, "step": {"action": "move_xy", "pose": {"x_mm": 420.0, "y_mm": 140.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 180.0, "tag": "move_piece_approach"}, "gripper_closed": false}
+{"ts_ms": 1798199789038, "step": {"action": "move_z", "pose": {"x_mm": 420.0, "y_mm": 140.0, "z_mm": 26.400000000000002, "yaw_deg": 0.0}, "speed_mm_s": 70.0, "tag": "move_piece_descend"}, "gripper_closed": false}
+{"ts_ms": 1798199789038, "step": {"action": "grip", "pose": null, "speed_mm_s": 120.0, "tag": "move_piece_grip"}, "gripper_closed": true}
+{"ts_ms": 1798199789039, "step": {"action": "move_z", "pose": {"x_mm": 420.0, "y_mm": 140.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 90.0, "tag": "move_piece_lift"}, "gripper_closed": true}
+{"ts_ms": 1798199789040, "step": {"action": "move_xy", "pose": {"x_mm": 375.0, "y_mm": 50.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 180.0, "tag": "move_piece_transit"}, "gripper_closed": true}
+{"ts_ms": 1798199789041, "step": {"action": "move_z", "pose": {"x_mm": 375.0, "y_mm": 50.0, "z_mm": 4.0, "yaw_deg": 0.0}, "speed_mm_s": 70.0, "tag": "move_piece_place"}, "gripper_closed": true}
+{"ts_ms": 1798199789042, "step": {"action": "release", "pose": null, "speed_mm_s": 120.0, "tag": "move_piece_release"}, "gripper_closed": false}
+{"ts_ms": 1798199789043, "step": {"action": "move_z", "pose": {"x_mm": 375.0, "y_mm": 50.0, "z_mm": 110.0, "yaw_deg": 0.0}, "speed_mm_s": 110.0, "tag": "move_piece_retreat"}, "gripper_closed": false}

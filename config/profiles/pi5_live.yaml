@@ -1,0 +1,40 @@
+mode: live
+vision_backend: charuco
+
+board:
+  dictionary_name: DICT_4X4_250
+  squares_x: 8
+  squares_y: 8
+  square_length_m: 0.035
+  marker_length_m: 0.0245
+
+camera:
+  width: 960
+  height: 720
+  fps: 15
+  read_timeout_s: 2.0
+  fallback_device_index: 0
+  prefer_picamera2: true
+
+calibration:
+  path: artifacts/calibration.json
+  square_size_mm: 45.0
+  origin_x_mm: 150.0
+  origin_y_mm: -175.0
+  board_z_mm: 0.0
+  safe_z_mm: 120.0
+
+arm:
+  port: /dev/ttyUSB0
+  baudrate: 115200
+  timeout_s: 1.0
+  max_retries: 2
+
+engine:
+  binary_path: /usr/games/stockfish
+  skill_level: 5
+  move_time_s: 0.2
+
+replay:
+  frames_dir: artifacts/live_frames
+  trajectory_log: artifacts/live_trajectory.jsonl

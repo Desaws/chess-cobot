@@ -1,0 +1,13 @@
+from __future__ import annotations
+
+from typing import Protocol, runtime_checkable
+
+import chess
+
+
+@runtime_checkable
+class ChessEngine(Protocol):
+    def start(self) -> None: ...
+    def choose_move(self, board: chess.Board) -> chess.Move: ...
+    def apply_config(self, config: object) -> None: ...
+    def stop(self) -> None: ...

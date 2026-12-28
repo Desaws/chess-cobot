@@ -1,0 +1,52 @@
+chess-arm-rpi5/
+├── pyproject.toml                       # [TODO] упаковка src-layout и зависимости
+├── README.md                          # [DONE / черновик] запуск, режимы, краткая архитектура
+├── docs/
+│   └── architecture.md                # [TODO] развёрнутое описание архитектуры и протоколов
+├── config/
+│   ├── board_config.example.json      # [DONE / черновик] базовый конфиг ArUco
+│   ├── board_config.charuco.json      # [DONE] конфиг ChArUco-доски и углов 64 клеток
+│   ├── camera_intrinsics.json         # [TODO] генерируется калибровкой оптики (K, dist)
+│   ├── robot_calibration.json         # [TODO] реальные замеры image -> robot и z_board
+│   └── profiles/
+│       ├── mock_dev.yaml              # [TODO] профиль запуска без железа
+│       └── rpi5_live.yaml             # [TODO] профиль для Raspberry Pi 5
+├── src/chess_arm/
+│   ├── __init__.py                    # [TODO]
+│   ├── domain/
+│   │   ├── __init__.py                # [TODO]
+│   │   ├── models.py                  # [DONE] Frame, BoardObservation, Pose3D, MotionStep...
+│   │   └── errors.py                  # [TODO] единые доменные исключения
+│   ├── interfaces/
+│   │   ├── camera.py                  # [DONE / протокол] CameraSource
+│   │   ├── arm.py                     # [DONE / протокол] ArmController
+│   │   ├── vision.py                  # [DONE / протокол] VisionPipeline
+│   │   ├── safety.py                  # [DONE / протокол] SafetyGuard
+│   │   └── engine.py                  # [DONE / в stockfish_uci.py] ChessEngine
+│   ├── adapters/
+│   │   ├── mock/
+│   │   │   ├── replay_camera.py       # [TODO] воспроизведение папок/манифеста кадров
+│   │   │   ├── mock_arm.py            # [DONE] сухой прогон + JSONL-журнал траекторий
+│   │   │   └── stub_safety.py         # [DONE] ThreadSafeSafetyGuard + ошибки E-Stop/руки
+│   │   ├── rpi5/
+│   │   │   ├── picamera_source.py     # [TODO] драйвер камеры Raspberry Pi 5
+│   │   │   └── serial_arm.py          # [TODO] драйвер манипулятора (UART/CAN/USB)
+│   │   ├── vision_aruco.py            # [DONE / устаревает] альтернативный бэкенд ArUco
+│   │   ├── vision_charuco.py          # [DONE] основной CV-бэкенд (CharucoDetector + warp)
+│   │   └── stockfish_uci.py           # [DONE] обёртка UCI + профили ELO/Skill/Depth
+│   ├── core/
+│   │   ├── move_verifier.py           # [DONE] сверка ходов, O-O/O-O-O, en passant, промоушен
+│   │   ├── kinematics_planner.py      # [DONE] макросы хода, взятия, рокировки, сброса
+│   │   ├── calibration.py             # [DONE] CameraIntrinsics, BoardCalibration, RMSE, конверт
+│   │   ├── fsm.py                     # [DONE] GameFSM, ретраи, пауза по руке, E-Stop
+│   │   └── app.py                     # [TODO] сборка зависимостей из YAML/JSON
+│   └── ui/
+│       └── server.py                  # [DONE / базовый] FastAPI + FEN + E-Stop + промоушен
+├── tests/
+│   ├── fixtures/                      # [TODO] синтетические/реальные серии кадров и FEN
+│   └── test_core_pipeline.py          # [DONE] en passant, промоушен, safety, калибровка
+└── scripts/
+    ├── calibrate_camera_charuco.py    # [DONE] расчёт K и dist по ChArUco
+    ├── calibrate_board.py             # [TODO] привязка углов/клеток к базе робота
+    ├── run_replay.py                  # [DONE] оффлайн-прогон партии с JSONL-логом
+    └── doctor.py                      # [TODO] проверка окружения на Pi 5
